@@ -9,6 +9,7 @@
 from __future__ import print_function
 from ghidra.framework.model import DomainFile
 from ghidra.program.model.symbol import SourceType
+
 from ghidra.util import Msg
 
 from java.lang import IllegalArgumentException
@@ -695,6 +696,7 @@ rename_cnt = 0
 def funk_rename(addr, funk):
 	global rename_cnt
 	name = funk.name
+
 	if name != '?':
 		funk = getFunctionAt(parseAddress(hex(addr).strip('L')))
 		funk.setName(name, SourceType.USER_DEFINED)
@@ -703,10 +705,8 @@ def funk_rename(addr, funk):
 
 def apply_sig(flirt):
 	funk = getFirstFunction()
-	#print(funk.entryPoint
-	#print(get_function_end(funk))
 	while funk is not None:
-		funk_start = int(funk.entryPoint.toString(), 16)
+		funk_start = funk.getEntryPoint()
 		funk_end   = get_function_end(funk)
 		funk_buf   = getBytes(parseAddress(hex(funk_start).strip('L')), funk_end - funk_start + 0x100)
 		#print('%x - %x' % (funk_start, funk_end))
